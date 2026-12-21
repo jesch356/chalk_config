@@ -9,6 +9,7 @@
 #include <dt-bindings/zmk/bt.h>
 #include "keys_de.h"	
 #include <dt-bindings/zmk/outputs.h>
+#include <behaviors/battery_percentage_printer.dtsi>
 
 
 / {
@@ -55,6 +56,13 @@
                 layers = <0 4>;               
                 bindings = <&tog 4>;         
             };
+            // enter bootloader mode on the dongle (GUI + ALT outer thumb keys), so the tiny reset button is not needed
+            reset{
+                key-positions = <36 41>;
+                timeout-ms = <20>;
+                layers = <0 1 2 3 4 5 6 7>;
+                bindings = <&bootloader>;
+            };
 
 
         };  
@@ -93,12 +101,12 @@
                 raise_layer {
                         // -----------------------------------------------------------------------------------------
                         // |  TAB |  !  |  "  |  §  |  $  |  %  |   |  &  |  /  |  (  |  )  |  =  | BKSP |
-                        // | CTRL |     |  '  |  €  |  ^  |  @  |   |  \  |  ` |  {  |  }  |  #  |  <   |
+                        // | CTRL |     |  '  |  €  |  ^  |  @  |   |  \  |  ` |  {  |  }  |  #  | BATT |
                         // | SHFT |     |     |     |  <  |  >  |   |  ?  |  +  |  [  |  ]  | "|" |  >   |
                         //                    | GUI |     | SPC |   | ENT |     | ALT |
                         bindings = <
                             &kp  TAB  &kp DE_EXCL &kp DE_DQT &kp HASH &kp DLLR &kp PRCNT   &kp CARET &kp DE_FSLH  &kp DE_LPAR &kp DE_RPAR &kp DE_EQUAL &kp BSPC
-                            &kp LCTRL &kp RA(N)  &kp PIPE &kp DE_EURO   &kp RA(CARET)   &kp RA(L) &kp RA(LS(N7)) &kp DE_GRAVE &kp RA(N8)  &kp RA(N9)  &kp BSLH &trans
+                            &kp LCTRL &kp RA(N)  &kp PIPE &kp DE_EURO   &kp RA(CARET)   &kp RA(L) &kp RA(LS(N7)) &kp DE_GRAVE &kp RA(N8)  &kp RA(N9)  &kp BSLH &bapp_periph
                             &kp LSHFT &kp C_VOL_DN &kp C_VOL_UP &kp GRAVE &kp LS(GRAVE)  &kp RA(N7) &kp DE_QMARK &kp DE_PLUS  &kp RA(N5)  &kp RA(N6) &kp RA(N7) &studio_unlock
                                                         &kp LGUI &trans   &kp SPACE   &kp RET   &trans    &kp RALT
                         >;
@@ -150,12 +158,12 @@
                 raise_linux_layer {
                         // -----------------------------------------------------------------------------------------
                         // |  TAB |  !  |  "  |  §  |  $  |  %  |   |  &  |  /  |  (  |  )  |  =  | BKSP |
-                        // | CTRL |     |  '  |  €  |  ^  |  @  |   |  \  |  ` |  {  |  }  |  #  |  <   |
+                        // | CTRL |     |  '  |  €  |  ^  |  @  |   |  \  |  ` |  {  |  }  |  #  | BATT |
                         // | SHFT |     |     |     |  <  |  >  |   |  ?  |  +  |  [  |  ]  | "|" |  >   |
                         //                    | GUI |     | SPC |   | ENT |     | ALT |
                         bindings = <
                              &kp  TAB  &kp DE_EXCL &kp DE_DQT &kp HASH &kp DLLR &kp PRCNT   &kp CARET &kp DE_FSLH  &kp DE_LPAR &kp DE_RPAR &kp DE_EQUAL &kp BSPC
-                             &kp LCTRL &kp DE_TILDE   &kp PIPE &kp DE_EURO   &kp DE_CARET   &kp RA(Q) &kp RA(DE_SHARP_S) &kp RA(N7) &kp RA(N7)  &kp RA(N0)  &kp BSLH &trans
+                             &kp LCTRL &kp DE_TILDE   &kp PIPE &kp DE_EURO   &kp DE_CARET   &kp RA(Q) &kp RA(DE_SHARP_S) &kp RA(N7) &kp RA(N7)  &kp RA(N0)  &kp BSLH &bapp_periph
                              &kp LSHFT &trans   &trans &kp DE_LT &kp DE_GT  &kp RA(N7) &kp DE_QMARK &kp DE_PLUS  &kp RA(N8)  &kp RA(N9) &kp DE_PIPE &studio_unlock
                                                         &kp LGUI &trans   &kp SPACE   &kp RET   &trans    &kp RALT
                         >;
